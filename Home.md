@@ -11,7 +11,7 @@ Constellation follows Sitecore's Helix guidelines. Each Library is modular and i
 * Constellation.Foundation.Datasources
 * Constellation.Foundation.Globalization
 * Constellation.Foundation.Items
-* Constellation.Foundation.ModelMapping
+* [Constellation.Foundation.ModelMapping](ModelMapping)
 * Constellation.Foundation.Mvc
 * Constellation.Foundation.PackageVerification
 * Constellation.Foundatoin.SitemapXml
@@ -38,7 +38,7 @@ make them easier to use, or clarify the context of their use.
 These components radically simplify the task of developing Renderings
 in Sitecore.
 * Constellation.Foundation.Mvc
-* Constelltion.Foundation.ModelMapping
+* [Constellation.Foundation.ModelMapping](ModelMapping)
 
 ## Utility Components
 These components are standalone modules that perform discrete tasks. If they are Foundation
