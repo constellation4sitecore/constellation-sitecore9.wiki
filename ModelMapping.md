@@ -51,3 +51,36 @@ Use PackageManager within Visual Studio and add it to the appropriate project:
 `PM> Install-Package Constellation.Foundation.ModelMapping`
 
 This package does not ship with any Sitecore data, but it does have a mandatory configuration file. If you reference this component from a .NET Framework Class Library, you will need to ensure that your website contains the configuration file, or mapping will not work as expected.
+
+## Data Template Design
+
+There are few special requirements for Data Templates with the ModelMapper. You can use human-legible names for all your fields and ModelMapper will do its best to match them to POCO properties. Note that your field names must resolve to C# compatible Property names if you remove all the spaces, diacritics, and non-word characters. Some rules I've discovered:
+
+* Field Name cannot match the Item Name, because this: `Banner.Banner` is illegal in C#.
+* No numbers up front.
+* Avoid Underscores. These are reserved for Sitecore Standard Fields and are treated differently by ModelMapper.
+* ModelMapper will successfully convert this: "This is a Field Name" to this: `ThisIsAFieldName`
+
+### Supported Field Types
+The following Sitecore Field Types are supported out of the box:
+* Checkbox
+* Date
+* DateTime
+* Number
+* Droplink
+* Droplist
+* Grouped Droplist
+* Droptree
+* File
+* Image
+* General Link
+* General Link with Search
+* Checklist
+* Multilist
+* Multilist with Search
+* Treelist
+* TreelistEx
+* Any of the "Text" fields (all are treated identically)
+
+If a field type is not on this list, it will be treated as a Single Line Text field. it is possible to "teach" ModelMapper about other fields by providing your own Field and FieldAttribute mappers via the XML configuration. This is an advanced topic to be discussed later.
+
