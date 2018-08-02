@@ -58,7 +58,8 @@ There are few special requirements for Data Templates with the ModelMapper. You 
 
 * Field Name cannot match the Item Name, because this: `Banner.Banner` is illegal in C#.
 * No numbers up front.
-* Avoid Underscores. These are reserved for Sitecore Standard Fields and are treated differently by ModelMapper.
+* No dashes or underscores between words.
+* Avoid leading underscores. These are reserved for Sitecore Standard Fields and are treated differently by ModelMapper.
 * ModelMapper will successfully convert this: "This is a Field Name" to this: `ThisIsAFieldName`
 
 ### Supported Field Types
@@ -84,3 +85,42 @@ The following Sitecore Field Types are supported out of the box:
 
 If a field type is not on this list, it will be treated as a Single Line Text field. it is possible to "teach" ModelMapper about other fields by providing your own Field and FieldAttribute mappers via the XML configuration. This is an advanced topic to be discussed later.
 
+## Creating Models
+_There is no model generation included in this component._ The purpose of Constellation ModelMapper is to push Item data into a ViewModel, which should be as simple as possible, and contain only the data needed by the View. Thus, you are expected to hand build your ViewModels.
+
+* ViewModels are your classes, there's no base class to inherit.
+* Although ViewModels are implicitly designed to support Experience Editor, you should consider them one-way objects in code, they are not business entities. Changes to properties cannot be committed back to Sitecore.
+* ViewModels must have empty constructors.
+* Any Property on your Model that you want mapped from an Item Field needs to be public, and cannot be static.
+* Your properties need public Get and Set access.
+* As described above, the Property Name and the Item Field Name must match, without spaces or diacritics, in Title Case, as per the Microsoft style guide for public properties. No dashes or underscores between words.
+* the Type of the Property should be a valid destination type for the Field's value.
+
+### Field Type to Property Type Conversion
+The easiest way to capture a Field's value is to use a `string` property on your ViewModel. 
+
+By default, if you map _any_ Field to a `string` property, the resulting output will call Field Renderer. Thus, to get an editable Image Field rendered on page, you only need to map the Image Field to a `string` property on your ViewModel. 
+
+_There's a side-effect to using the FieldRenderer._ MVC will not render a Field Renderer output as a straight string like this: `@ViewModel.StringProperty` because the value of the property contains HTML. You have two choices:
+1. Wrap your output as follows: `@Html.Raw(ViewModel.StringProperty)
+2. Use an HtmlString as your property type: `public HtmlString SomeFieldname {get; set;}`
+
+*What about non-text types?*
+Often, you'll need a Field value to be something besides a string because you need to operate on the fact in some other way:
+
+### Simple Type Conversions
+the following non-text value fields are supported:
+* Checkbox Field can be mapped to: `bool`
+* Date and DateTime Fields can be mapped to: `DateTime`
+* Number Fields can be mapped to: `int` or `decimal`
+
+Note that if you map a Field to one of these simple types, you lose Experience Editor support for the field.
+
+### Fields that can be Mapped directly to other View Models
+
+* Droplink, DropTree, or any field where the raw value is an ID => Another valid ViewModel Type.
+* Multilist, Treelist, or any field where the raw value is a delimited set of IDs => `ICollection<T>` where `T` is a valid ViewModel Type.
+
+
+
+### Other Type
