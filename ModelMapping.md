@@ -22,6 +22,7 @@ With Constellation ModelMapping, we can condense that whole mess to this:
 `@sourceItem.ReferenceFieldName.SomeFieldName`
 
 Similarly for list fields, we can take this kind of code:
+
     var someList = new List<ISomeGeneratedItem>();
 
     foreach (var item in sourceItem.ListField)
