@@ -1,5 +1,5 @@
 # Purpose
-The ModelMapping component is designed to support the Model-View-ViewModel (MVVM) architecture common in ASP.NET MVC projects, specifically related to Sitecore. The ModelMapper class (the main feature of this component) will convert a Sitecore Item, field-by-field, into a plain-old-class-object (POCO). This component was heavily influenced by AutoMapper borrowing some basic syntax and hierarchy-flattening principles found there. Constellation's model mapping capabilities are not as advanced; they are limited to generating ViewModel instances from Item instances.
+The ModelMapping component is designed to support the Model-View-ViewModel (MVVM) architecture common in ASP.NET MVC projects, specifically related to Sitecore. The ModelMapper class (the main feature of this component) will convert a Sitecore Item, field-by-field, into a plain-old-class-object (POCO). This component was heavily influenced by AutoMapper and paraphrases some of its basic syntax and hierarchy-flattening principles. Constellation's model mapping capabilities are not as advanced; they are limited to generating ViewModel instances from Item instances.
 
 ## The Basic Concept, because all developers need convincing
 
