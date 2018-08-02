@@ -13,39 +13,32 @@ Or sometimes this: `@Html.Raw(Model.FieldName)`
 
 If you're using generated classes with Glass or Syntheis, you might have the following scenario:
 
-`var referencedItem = SitecoreContext.Cast<ISomeOtherGeneratedItem>(sourceItem.Reference_Field_Name.TargetItem);`
-
-`@Editable(referencedItem, x => x.Some_Field_Name)`
+    var referencedItem = SitecoreContext.Cast<ISomeOtherGeneratedItem>(sourceItem.Reference_Field_Name.TargetItem);
+    
+    @Editable(referencedItem, x => x.Some_Field_Name)
 
 With Constellation ModelMapping, we can condense that whole mess to this:
 
 `@sourceItem.ReferenceFieldName.SomeFieldName`
 
 Similarly for list fields, we can take this kind of code:
-`var someList = new List<ISomeGeneratedItem>();`
+    var someList = new List<ISomeGeneratedItem>();
 
-`foreach (var item in sourceItem.ListField)`
+    foreach (var item in sourceItem.ListField)
+    {
+        someList.Add(SitecoreContext.Cast<ISomeGeneratedItem>(item);
+    }
 
-`{`
-
-`     someList.Add(SitecoreContext.Cast<ISomeGeneratedItem>(item);``
-
-`}`
-
-`foreach (var listMember in someList)`
-
-`{`
-
-`     <li>@Editable(listMember, x => x.Field_Name)</li>`
-
-`}`
+    foreach (var listMember in someList)
+    {
+         <li>@Editable(listMember, x => x.Field_Name)</li>
+    }
 
 And consolidate it to something like this:
 
-`foreach (var listModel in Model.ListField)`
+    foreach (var listModel in Model.ListField)
+    {
+         <li>@listModel.FieldName</li>
+    }
 
-`{`
-
-`     <li>@listModel.FieldName</li>`
-
-`}`
+# Fundamentals
