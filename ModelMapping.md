@@ -3,7 +3,7 @@ The ModelMapping component is designed to support the Model-View-ViewModel (MVVM
 
 ## A Basic Example
 
-Turn this: `@Html.Sitecore().Field("Field Name", SomeItem)`
+Turn this: `@Html.Sitecore().Field("Field Name", someItem)`
 
 Into this: `@Model.FieldName`
 
