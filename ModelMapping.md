@@ -43,3 +43,11 @@ And consolidate it to something like this:
     }
 
 # Fundamentals
+## Installation
+This component is available on NuGet: [https://www.nuget.org/packages/Constellation.Foundation.ModelMapping](https://www.nuget.org/packages/Constellation.Foundation.ModelMapping)
+
+Use PackageManager within Visual Studio and add it to the appropriate project:
+
+`PM> Install-Package Constellation.Foundation.ModelMapping`
+
+This package does not ship with any Sitecore data, but it does have a mandatory configuration file. If you reference this component from a .NET Framework Class Library, you will need to ensure that your website contains the configuration file, or mapping will not work as expected.
