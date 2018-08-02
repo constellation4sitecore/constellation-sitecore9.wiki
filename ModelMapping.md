@@ -10,10 +10,10 @@ Into this: `@Model.FieldName`
 Or sometimes this: `@Html.Raw(Model.Fieldname)`
 
 If you're using generated classes with Glass or Syntheis, you might have the following scenario:
-`var referencedItem = SitecoreContext.Cast<ISomeOtherGeneratedItem>(sourceItem.ReferenceFieldName.TargetItem);
+`var referencedItem = SitecoreContext.Cast<ISomeOtherGeneratedItem>(sourceItem.ReferenceFieldName.TargetItem);`
+` `
+`@Editable(referencedItem, x => x.SomeFieldName)`
 
-@Editable(referencedItem, x => x.SomeFieldName)
-`
 With Constellation ModelMapping, we can condense that to this:
 
 `@Model.ReferenceFieldName.SomeFieldName`
