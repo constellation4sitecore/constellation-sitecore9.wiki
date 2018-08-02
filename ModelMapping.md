@@ -117,7 +117,15 @@ the following non-text value fields are supported:
 Note that if you map a Field to one of these simple types, you lose Experience Editor support for the field.
 
 ### Fields that can be Mapped directly to other View Models
+Rather than having to get a Target Item (or Items) from a Field and _then_ map them to a ViewModel, Constellation ModelMapper lets you skip the intermediate step. If you have a reference type field (where the value is a reference to one or more other Sitecore Items) you can simply specify the type of your Model's property to match the type you want to use to map the Target Item(s). ModelMapper handles getting the targets, instantiating the new models, and mapping the values automatically.
 
+*_The power of this cannot be overstated._*  Using ModelMapper, you can "walk" a series of items that are chained together by reference fields. here's an example of how terse this lets you code, without all the uninteresting Sitecore gymnastics:
+
+`FeaturedProductCta.Product.Category.DisplayName`
+
+To achieve this, we have a FeaturedProductCta class that has a Product property mapped to a Product class, which contains a Category property mapped to a Category class, which has a DisplayName property.
+
+*Fields that Support View Mo
 * Droplink, DropTree, or any field where the raw value is an ID => Another valid ViewModel Type.
 * Multilist, Treelist, or any field where the raw value is a delimited set of IDs => `ICollection<T>` where `T` is a valid ViewModel Type.
 
