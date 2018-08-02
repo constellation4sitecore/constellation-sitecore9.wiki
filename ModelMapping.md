@@ -27,7 +27,7 @@ Similarly for list fields, we can take this kind of code:
 
     foreach (var item in sourceItem.ListField)
     {
-        someList.Add(SitecoreContext.Cast<ISomeGeneratedItem>(item);
+        someList.Add(SitecoreContext.Cast<ISomeGeneratedItem>(item));
     }
 
     foreach (var listMember in someList)
