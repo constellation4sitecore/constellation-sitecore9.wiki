@@ -5,20 +5,20 @@ Constellation follows Sitecore's Helix guidelines. Each Library is modular and i
 # Available Components
 
 ## Foundation Layer Components
-Constellation.Foundation.Caching
-Constellation.Foundation.Contexts
-Constellation.Foundation.Data
-Constellation.Foundation.Datasources
-Constellation.Foundation.Globalization
-Constellation.Foundation.Items
-Constellation.Foundation.ModelMapping
-Constellation.Foundation.Mvc
-Constellation.Foundation.PackageVerification
-Constellation.Foundatoin.SitemapXml
+* Constellation.Foundation.Caching
+* Constellation.Foundation.Contexts
+* Constellation.Foundation.Data
+* Constellation.Foundation.Datasources
+* Constellation.Foundation.Globalization
+* Constellation.Foundation.Items
+* Constellation.Foundation.ModelMapping
+* Constellation.Foundation.Mvc
+* Constellation.Foundation.PackageVerification
+* Constellation.Foundatoin.SitemapXml
 
 ## Feature Layer Components
-Constellation.Feature.ItemSorting
-Constellation.Feature.Navigation
-Constellation.Feature.PageAnalyticsScripts
-Constellation.Feature.PageTagging
-Constellation.Feature.UrlFriendlyPageNames
+* Constellation.Feature.ItemSorting
+* Constellation.Feature.Navigation
+* Constellation.Feature.PageAnalyticsScripts
+* Constellation.Feature.PageTagging
+* Constellation.Feature.UrlFriendlyPageNames
