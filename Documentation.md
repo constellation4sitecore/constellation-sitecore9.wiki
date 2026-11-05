@@ -1,3 +1,1 @@
-You can find full documentation of Constellation for Sitecore 9+ at our new website:
-
-[https://constellation4sitecore.com](https://constellation4sitecore.com)
+The full documentation for Constellation for Sitecore 9+ now lives in this wiki. Start at the **[Home](Home)** page or browse **[All Components](All-Components)**.
